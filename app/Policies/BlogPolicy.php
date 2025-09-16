@@ -1,0 +1,18 @@
+<?php
+namespace App\Policies;
+
+use App\Models\User;
+use App\Models\Blog;
+
+class BlogPolicy
+{
+    public function update(User $user, Blog $blog)
+    {
+        return $user->id === $blog->author_id || $user->role === 'admin';
+    }
+
+    public function delete(User $user, Blog $blog)
+    {
+        return $user->id === $blog->author_id || $user->role === 'admin';
+    }
+}
